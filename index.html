@@ -760,7 +760,7 @@
         const countText = document.getElementById('selected-count-text');
 
         // EDITABLE: Cambia aquí tu número de WhatsApp (solo números con código de país) para el cotizador rápido
-        const WHATSAPP_NUMBER = "593999999999";
+        const WHATSAPP_NUMBER = "593995564543";
 
         function getSelectedRequirements() {
             const selected = [];
@@ -829,7 +829,7 @@
             }, 3000);
         }
 
-        // 6. Validación del Formulario de Contacto
+        // 6. Validación y Envío del Formulario Directo a WhatsApp
         const contactForm = document.getElementById('contact-form');
         const formStatus = document.getElementById('form-status');
 
@@ -846,7 +846,19 @@
                 return;
             }
 
-            showFormStatus(`¡Excelente, ${name}! He recibido los requerimientos para "${business}". Te contactaré muy pronto al ${phone} o al correo ${email} con tu cotización a medida.`, true);
+            // Redacción automática con los datos y requerimientos del cliente
+            const mensajeWhatsApp =
+                `Hola Byron, vi tu portafolio web y quiero solicitar una cotización:\n\n` +
+                `*Cliente:* ${name}\n` +
+                `*Negocio / Empresa:* ${business}\n` +
+                `*Teléfono:* ${phone}\n` +
+                `*Correo:* ${email}\n\n` +
+                `*Requerimientos de su software / web:*\n${reqs}`;
+
+            const urlWhatsApp = `https://wa.me/593995564543?text=${encodeURIComponent(mensajeWhatsApp)}`;
+            window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+
+            showFormStatus(`¡Listo, ${name}! Redirigiendo a WhatsApp para enviar los requerimientos de "${business}"...`, true);
             contactForm.reset();
             checkboxes.forEach(cb => cb.checked = false);
             countText.textContent = "Ninguno seleccionado aún (o describe tu idea abajo)";
